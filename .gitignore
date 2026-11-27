@@ -1,3 +1,9 @@
-﻿*.user
-*.suo
+# Visual Studio
+.vs/
 .vscode/
+*.user
+*.suo
+
+# Compilacion .NET
+bin/
+obj/
