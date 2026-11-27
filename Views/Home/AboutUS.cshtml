@@ -1,0 +1,45 @@
+@{
+    ViewData["Title"] = "Sobre nosotros";
+}
+
+<section class="container py-4" aria-labelledby="about-title">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+            <span class="badge text-bg-primary mb-3">Biblioteca</span>
+            <h1 id="about-title" class="display-5 fw-bold">Un espacio para descubrir nuevas historias</h1>
+            <p class="lead text-body-secondary">
+                En nuestra biblioteca creemos que cada libro abre la puerta a nuevos conocimientos,
+                ideas y experiencias.
+            </p>
+            <p class="mb-4">
+                Trabajamos para ofrecer una colección accesible y un lugar agradable donde nuestros
+                lectores puedan aprender, consultar y disfrutar de la lectura.
+            </p>
+            <a asp-controller="Home" asp-action="Index" class="btn btn-primary">
+                Volver al inicio
+            </a>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <h2 class="h4 card-title">Nuestra misión</h2>
+                    <p class="card-text text-body-secondary">
+                        Facilitar el acceso a la información y fomentar el hábito de la lectura en
+                        nuestra comunidad.
+                    </p>
+                    <hr />
+                    <div class="d-flex gap-3 align-items-start">
+                        <div class="fs-3 text-primary" aria-hidden="true">&#128214;</div>
+                        <div>
+                            <h3 class="h6 mb-1">Lectura para todos</h3>
+                            <p class="small text-body-secondary mb-0">
+                                Un catálogo pensado para acompañarte en cada etapa.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
