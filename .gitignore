@@ -1,9 +1,14 @@
+
 # Visual Studio
 .vs/
 .vscode/
-*.user
 *.suo
+*.user
 
-# Compilacion .NET
+# Archivos de compilación
 bin/
 obj/
+
+# Archivos temporales
+*.cache
+*.log
