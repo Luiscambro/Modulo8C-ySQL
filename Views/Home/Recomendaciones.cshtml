@@ -1,0 +1,47 @@
+@{
+    // ViewData permite cambiar el título que aparece en el navegador.
+    ViewData["Title"] = "Recomendaciones de lectura";
+}
+
+@* Esta vista pertenece a HomeController.Recomendaciones(). *@
+<section class="container py-4" aria-labelledby="recommendations-title">
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+            <span class="badge text-bg-primary mb-3">Biblioteca</span>
+
+            @* Encabezado principal de la nueva página. *@
+            <h1 id="recommendations-title" class="display-5 fw-bold">
+                Recomendaciones de lectura
+            </h1>
+
+            @* Primer párrafo descriptivo. *@
+            <p class="lead text-body-secondary">
+                Nuestra biblioteca reúne libros para aprender, imaginar y descubrir nuevas ideas.
+            </p>
+
+            @* Segundo párrafo descriptivo. *@
+            <p>
+                Si no sabes qué leer, puedes comenzar con una de estas categorías y elegir
+                el libro que mejor se adapte a tus intereses.
+            </p>
+
+            <div class="card shadow-sm mt-4">
+                <div class="card-body">
+                    <h2 class="h4 card-title">Categorías recomendadas</h2>
+
+                    @* Lista solicitada en la actividad. *@
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">Novela y literatura clásica</li>
+                        <li class="list-group-item">Ciencia y tecnología</li>
+                        <li class="list-group-item">Historia y cultura</li>
+                        <li class="list-group-item">Aventura y literatura juvenil</li>
+                    </ul>
+                </div>
+            </div>
+
+            <a asp-controller="Home" asp-action="Index" class="btn btn-primary mt-4">
+                Volver al inicio
+            </a>
+        </div>
+    </div>
+</section>

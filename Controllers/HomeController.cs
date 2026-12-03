@@ -21,10 +21,24 @@ namespace Biblioteca.Controllers
             return View();
         }
 
+        public IActionResult Servicios()
+        {
+            return View();
+        }
+
+        // Esta acción muestra la nueva página solicitada para la tarea.
+        // MVC buscará automáticamente la vista en Views/Home/Recomendaciones.cshtml.
+        public IActionResult Recomendaciones()
+        {
+            return View();
+        }
+
         public IActionResult Contact()
         {
             return View();
         }
+
+
 
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()
