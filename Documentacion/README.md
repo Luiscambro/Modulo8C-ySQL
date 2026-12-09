@@ -194,58 +194,7 @@ Views/Home/Contact.cshtml
 
 ---
 
-## 5. Catálogos y APIs
-
-El proyecto también tiene integraciones con APIs externas.
-
-### Open Library
-
-Archivos principales:
-
-```text
-Services/OpenLibraryService.cs
-Models/OpenLibraryBook.cs
-Models/OpenLibrarySearchResponse.cs
-Controllers/Catalogo.cs
-Views/Catalogo/Index.cshtml
-```
-
-Esta integración consulta datos bibliográficos como título, autor, ISBN y portada.
-
-### Gutendex
-
-Archivos principales:
-
-```text
-Services/GutendexService.cs
-Models/GutendexBook.cs
-Models/GutendexAuthor.cs
-Models/GutendexApiResponse.cs
-Controllers/GutendexController.cs
-Views/Gutendex/Index.cshtml
-Views/Gutendex/Detalle.cshtml
-```
-
-La página de Gutendex puede abrirse desde:
-
-```text
-/Gutendex
-```
-
-La API se registra en `Program.cs` mediante `HttpClient`:
-
-```csharp
-builder.Services.AddHttpClient<GutendexService>(client =>
-{
-	client.BaseAddress = new Uri("https://gutendex.com/");
-});
-```
-
-La lógica de consumo de la API está en `Services`, no en `wwwroot` ni directamente en la vista.
-
----
-
-## 6. Reglas importantes de MVC
+## 5. Reglas importantes de MVC
 
 ### No colocar lógica de negocio en la vista
 
@@ -271,20 +220,6 @@ asp-action="Recomendaciones"
 ```
 
 son procesados por ASP.NET Core para generar el enlace correcto.
-
----
-
-## 7. Derechos de autor
-
-Gutendex y Project Gutenberg proporcionan información y enlaces a libros, pero no se debe asumir que todos los libros pueden distribuirse o prestarse legalmente en Costa Rica.
-
-La aplicación:
-
-- No descarga automáticamente archivos.
-- No almacena libros digitales.
-- Mantiene los enlaces originales.
-- Muestra un estado de derechos pendiente de verificar.
-- No debe habilitar préstamos digitales sin comprobar la licencia correspondiente.
 
 ---
 
