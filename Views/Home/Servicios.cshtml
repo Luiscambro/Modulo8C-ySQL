@@ -1,0 +1,31 @@
+﻿@{
+    ViewData["Title"] = "Servicios";
+}
+
+<section class="container py-4" aria-labelledby="services-title">
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+            <span class="badge text-bg-primary mb-3">Biblioteca</span>
+
+            <h1 id="services-title" class="display-5 fw-bold">
+                Servicios de la biblioteca
+            </h1>
+
+            <div class="card shadow-sm mt-4">
+                <div class="card-body">
+                    <h2 class="h4 card-title">Servicios de la biblioteca</h2>
+                    <ul class="mb-0">
+                        <li>Consulta de libros y materiales disponibles.</li>
+                        <li>Orientación para encontrar lecturas según los intereses del lector.</li>
+                        <li>Espacio para la lectura y el estudio.</li>
+                        <li>Actividades para fomentar el hábito de la lectura.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <a asp-controller="Home" asp-action="Index" class="btn btn-primary mt-4">
+                Volver al inicio
+            </a>
+        </div>
+    </div>
+</section>
