@@ -1,0 +1,66 @@
+@* La vista recibe la lista de libros preparada por LibrosController. *@
+@model IReadOnlyList<Biblioteca.Models.Libro>
+
+@{
+    ViewData["Title"] = "Préstamo y devolución de libros";
+}
+
+<section class="container py-4" aria-labelledby="loans-title">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <span class="badge text-bg-primary mb-3">Biblioteca</span>
+            <h1 id="loans-title" class="display-5 fw-bold">Préstamo y devolución de libros</h1>
+            <p class="lead text-body-secondary">
+                Consulta el estado de cada libro y utiliza la acción disponible para cambiarlo.
+            </p>
+
+            @* Muestra el resultado de la última operación al usuario. *@
+            @if (TempData["Mensaje"] is string mensaje)
+            {
+                <div class="alert alert-info" role="alert">@mensaje</div>
+            }
+
+            @* Cada tarjeta muestra el estado y solo la operación válida. *@
+            <div class="row g-4 mt-2">
+                @foreach (var libro in Model)
+                {
+                    var estaDisponible = libro.Estado == Biblioteca.Models.EstadoLibro.Disponible;
+
+                    <div class="col-md-6 col-lg-4">
+                        <article class="card h-100 shadow-sm">
+                            <div class="card-body d-flex flex-column">
+                                <h2 class="h5 card-title">@libro.Titulo</h2>
+                                <p class="card-text">Autor: @libro.Autor</p>
+                                <p class="card-text">
+                                    <strong>Estado:</strong>
+                                    <span class="badge @(estaDisponible ? "text-bg-success" : "text-bg-warning")">
+                                        @libro.Estado
+                                    </span>
+                                </p>
+
+                                <div class="mt-auto d-flex gap-2">
+                                    @* Un libro disponible solo puede prestarse. *@
+                                    @if (estaDisponible)
+                                    {
+                                        <form asp-action="Prestar" method="post">
+                                            <input type="hidden" name="id" value="@libro.Id" />
+                                            <button type="submit" class="btn btn-primary">Prestar</button>
+                                        </form>
+                                    }
+                                    @* Un libro prestado solo puede devolverse. *@
+                                    else
+                                    {
+                                        <form asp-action="Devolver" method="post">
+                                            <input type="hidden" name="id" value="@libro.Id" />
+                                            <button type="submit" class="btn btn-success">Devolver</button>
+                                        </form>
+                                    }
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>

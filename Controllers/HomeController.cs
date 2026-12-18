@@ -21,10 +21,7 @@ namespace Biblioteca.Controllers
             return View();
         }
 
-        public IActionResult Servicios()
-        {
-            return View();
-        }
+        public IActionResult Servicios() => View();
 
         // Esta acción muestra la nueva página solicitada para la tarea.
         // MVC buscará automáticamente la vista en Views/Home/Recomendaciones.cshtml.
