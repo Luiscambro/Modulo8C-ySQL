@@ -1,4 +1,4 @@
 <Solution>
-  <Project Path="../LibrosApi/LibrosApi.csproj" Id="4eda7469-33f5-41f1-9c99-b5e24a86ba48" />
+  <Project Path="LibrosApi/LibrosApi.csproj" Id="4eda7469-33f5-41f1-9c99-b5e24a86ba48" />
   <Project Path="Biblioteca.csproj" />
 </Solution>

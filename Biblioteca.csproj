@@ -6,4 +6,10 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Compile Remove="LibrosApi/**/*.cs" />
+    <Content Remove="LibrosApi/**" />
+    <None Remove="LibrosApi/**" />
+  </ItemGroup>
+
 </Project>

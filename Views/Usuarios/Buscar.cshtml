@@ -1,0 +1,68 @@
+@model IReadOnlyList<Biblioteca.Models.Usuario>
+
+@{
+    ViewData["Title"] = "Buscar usuarios";
+    var busquedaRealizada = ViewData["BusquedaRealizada"] as bool? ?? false;
+}
+
+<section class="container py-4" aria-labelledby="search-users-title">
+    <span class="badge text-bg-primary mb-3">Biblioteca</span>
+    <h1 id="search-users-title" class="display-5 fw-bold">Buscar usuarios</h1>
+    <p class="lead text-body-secondary">Busca por identificación o por nombre.</p>
+
+    <div class="row g-3 mt-2">
+        <div class="col-md-6">
+            <form asp-action="Buscar" method="get" class="card card-body h-100">
+                <label for="identificacion" class="form-label">Identificación</label>
+                <input id="identificacion" name="identificacion" value="@(ViewData["Identificacion"] ?? string.Empty)" class="form-control mb-3" />
+                <button type="submit" class="btn btn-primary align-self-start">Buscar por identificación</button>
+            </form>
+        </div>
+        <div class="col-md-6">
+            <form asp-action="Buscar" method="get" class="card card-body h-100">
+                <label for="nombre" class="form-label">Nombre</label>
+                <input id="nombre" name="nombre" value="@(ViewData["NombreBuscado"] ?? string.Empty)" class="form-control mb-3" />
+                <button type="submit" class="btn btn-primary align-self-start">Buscar por nombre</button>
+            </form>
+        </div>
+    </div>
+
+    @if (busquedaRealizada && Model.Count == 0)
+    {
+        <div class="alert alert-warning mt-4" role="status">No se encontraron usuarios que coincidan con la búsqueda.</div>
+    }
+    else if (Model.Count > 0)
+    {
+        <div class="table-responsive mt-4">
+            <table class="table table-striped table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th scope="col">Identificación</th>
+                        <th scope="col">Nombre</th>
+                        <th scope="col">Apellidos</th>
+                        <th scope="col">Teléfono</th>
+                        <th scope="col">Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var usuario in Model)
+                    {
+                        <tr>
+                            <td>@usuario.Id</td>
+                            <td>@usuario.Nombre</td>
+                            <td>@usuario.Apellidos</td>
+                            <td>@usuario.Telefono</td>
+                            <td>@(usuario.Activo ? "Activo" : "Inactivo")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <p class="text-body-secondary mt-4">Ingresa una identificación o un nombre para comenzar.</p>
+    }
+
+    <a asp-action="Index" class="btn btn-outline-secondary mt-2">Volver a usuarios</a>
+</section>

@@ -1,0 +1,53 @@
+@model Biblioteca.Models.Usuario
+
+@{
+    ViewData["Title"] = "Registrar usuario";
+}
+
+<section class="container py-4" aria-labelledby="create-user-title">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <span class="badge text-bg-primary mb-3">Biblioteca</span>
+            <h1 id="create-user-title" class="display-5 fw-bold">Registrar usuario</h1>
+            <p class="lead text-body-secondary">Completa los datos para agregar un usuario al sistema.</p>
+
+            <form asp-action="Create" method="post" class="card card-body shadow-sm mt-4">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3" role="alert"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Id" class="form-label"></label>
+                    <input asp-for="Id" class="form-control" autocomplete="off" />
+                    <span asp-validation-for="Id" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Nombre" class="form-label"></label>
+                    <input asp-for="Nombre" class="form-control" />
+                    <span asp-validation-for="Nombre" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Apellidos" class="form-label"></label>
+                    <input asp-for="Apellidos" class="form-control" />
+                    <span asp-validation-for="Apellidos" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Telefono" class="form-label"></label>
+                    <input asp-for="Telefono" class="form-control" type="tel" />
+                    <span asp-validation-for="Telefono" class="text-danger"></span>
+                </div>
+                <div class="form-check mb-4">
+                    <input asp-for="Activo" class="form-check-input" />
+                    <label asp-for="Activo" class="form-check-label"></label>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary">Guardar usuario</button>
+                    <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

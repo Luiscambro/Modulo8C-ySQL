@@ -1,7 +1,20 @@
+using Biblioteca.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
 builder.Services.AddControllersWithViews();
+
+var apiBaseUrl = builder.Configuration["LibrosApi:BaseUrl"];
+if (!Uri.TryCreate(apiBaseUrl, UriKind.Absolute, out var apiBaseAddress))
+{
+    throw new InvalidOperationException("Configure una URL absoluta en LibrosApi:BaseUrl.");
+}
+
+builder.Services.AddHttpClient<LibrosApiService>(client =>
+{
+    client.BaseAddress = apiBaseAddress;
+    client.Timeout = TimeSpan.FromSeconds(10);
+});
 
 var app = builder.Build();
 

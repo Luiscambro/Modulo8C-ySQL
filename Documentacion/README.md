@@ -257,3 +257,26 @@ La tarea se completa porque:
 - La vista tiene una lista.
 - Se agregaron comentarios para explicar el código.
 - Se documentaron los archivos y las líneas importantes.
+
+## Integración de préstamos con LibrosApi
+
+La API existente (`../LibrosApi`) administra un catálogo ficticio en memoria. Biblioteca MVC consume sus datos a través de `LibrosApiService`, registrado como HttpClient tipado en `Program.cs`. La URL base se configura en `appsettings.json` bajo `LibrosApi:BaseUrl`.
+
+### Endpoints
+
+- `GET http://localhost:5213/api/libros`: devuelve el catálogo y la disponibilidad.
+- `POST http://localhost:5213/api/libros/{id}/prestar`: confirma el préstamo o responde `409 Conflict` si el libro ya no está disponible.
+- `POST http://localhost:5213/api/libros/{id}/devolver`: confirma la devolución o responde `409 Conflict` si ya estaba disponible.
+
+La API sincroniza cambios con un candado en memoria para que dos préstamos simultáneos del mismo libro no puedan confirmarse. Los datos se restablecen al reiniciar la API.
+
+### Ejecución y prueba
+
+Desde la carpeta de la solución, inicia primero la API y después MVC en terminales separadas:
+
+```powershell
+dotnet run --project ..\LibrosApi\LibrosApi.csproj --launch-profile http
+dotnet run --project Biblioteca.csproj --launch-profile http
+```
+
+Abre `http://localhost:5141/Libros` para consultar el catálogo. Presta un libro disponible; el estado debe cambiar a **Prestado**. Intenta prestarlo nuevamente para recibir el rechazo de la API, luego devuélvelo para verlo **Disponible** otra vez. También se puede enviar `GET /api/libros` directamente para revisar el estado que administra la API.

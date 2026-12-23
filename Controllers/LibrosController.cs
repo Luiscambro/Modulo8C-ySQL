@@ -1,64 +1,42 @@
 using Biblioteca.Models;
+using Biblioteca.Services;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Biblioteca.Controllers;
 
-public class LibrosController : Controller
+public class LibrosController(LibrosApiService librosApi) : Controller
 {
-    // Lista en memoria: los estados se reinician al detener la aplicación.
-    private static readonly List<Libro> Libros =
-    [
-        new Libro { Id = 1, Titulo = "Cien años de soledad", Autor = "Gabriel García Márquez" },
-        new Libro { Id = 2, Titulo = "El principito", Autor = "Antoine de Saint-Exupéry" },
-        new Libro { Id = 3, Titulo = "Orgullo y prejuicio", Autor = "Jane Austen" }
-    ];
-
-    public IActionResult Index()
+    [HttpGet]
+    public async Task<IActionResult> Index(CancellationToken cancellationToken)
     {
-        // Envía la lista actual a la vista para mostrar libros y estados.
-        return View(Libros);
+        var resultado = await librosApi.ObtenerLibrosAsync(cancellationToken);
+        ViewData["ErrorApi"] = resultado.Mensaje;
+        return View(resultado.Datos ?? []);
     }
 
-    // Recibe la solicitud del formulario para prestar un libro.
+    // MVC muestra éxito únicamente cuando la API confirma la operación.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public IActionResult Prestar(int id)
+    public async Task<IActionResult> Prestar(int id, CancellationToken cancellationToken)
     {
-        // Busca el libro por el identificador enviado desde la vista.
-        var libro = Libros.FirstOrDefault(libro => libro.Id == id);
-
-        if (libro is null)
-        {
-            TempData["Mensaje"] = "No se encontró el libro seleccionado.";
-            return RedirectToAction(nameof(Index));
-        }
-
-        // El modelo aplica la regla y devuelve si la operación fue posible.
-        TempData["Mensaje"] = libro.Prestar()
-            ? $"El libro \"{libro.Titulo}\" fue prestado correctamente."
-            : $"No se puede prestar \"{libro.Titulo}\" porque ya está prestado.";
+        var resultado = await librosApi.PrestarAsync(id, cancellationToken);
+        TempData["TipoMensaje"] = resultado.Exitoso ? "success" : "danger";
+        TempData["Mensaje"] = resultado.Exitoso
+            ? $"El libro \"{resultado.Datos!.Titulo}\" fue prestado correctamente."
+            : resultado.Mensaje ?? "La API no confirmó el préstamo.";
 
         return RedirectToAction(nameof(Index));
     }
 
-    // Recibe la solicitud del formulario para devolver un libro.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public IActionResult Devolver(int id)
+    public async Task<IActionResult> Devolver(int id, CancellationToken cancellationToken)
     {
-        // Busca el libro por el identificador enviado desde la vista.
-        var libro = Libros.FirstOrDefault(libro => libro.Id == id);
-
-        if (libro is null)
-        {
-            TempData["Mensaje"] = "No se encontró el libro seleccionado.";
-            return RedirectToAction(nameof(Index));
-        }
-
-        // El modelo impide devolver un libro que ya estaba disponible.
-        TempData["Mensaje"] = libro.Devolver()
-            ? $"El libro \"{libro.Titulo}\" fue devuelto correctamente."
-            : $"No se puede devolver \"{libro.Titulo}\" porque ya está disponible.";
+        var resultado = await librosApi.DevolverAsync(id, cancellationToken);
+        TempData["TipoMensaje"] = resultado.Exitoso ? "success" : "danger";
+        TempData["Mensaje"] = resultado.Exitoso
+            ? $"El libro \"{resultado.Datos!.Titulo}\" fue devuelto correctamente."
+            : resultado.Mensaje ?? "La API no confirmó la devolución.";
 
         return RedirectToAction(nameof(Index));
     }
