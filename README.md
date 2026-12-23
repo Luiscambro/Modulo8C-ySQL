@@ -4,13 +4,15 @@ La solución contiene la aplicación ASP.NET Core MVC `Biblioteca` y la API ASP.
 
 ## Ejecutar desde Visual Studio
 
-1. Abre `Biblioteca.slnx`.
-2. En **Configurar proyectos de inicio**, selecciona **Varios proyectos de inicio**.
-3. Configura `LibrosApi` con la acción **Iniciar** y el perfil `http`.
-4. Configura `Biblioteca` con la acción **Iniciar** y el perfil `http`.
-5. Inicia la solución. La API escucha en `http://localhost:5213` y MVC en `http://localhost:5141`.
+La solución incluye el perfil compartido `Biblioteca.slnLaunch`, que inicia primero `LibrosApi` y después `Biblioteca`. Los perfiles HTTP de cada proyecto están seleccionados localmente en sus archivos `.csproj.user`.
 
-En MVC, la URL de la API se configura en `appsettings.json` como `LibrosApi:BaseUrl`.
+1. Abre `Biblioteca.slnx` en Visual Studio.
+2. Selecciona **Biblioteca + LibrosApi (HTTP)** en el selector de inicio junto al botón verde.
+3. Presiona **F5**. La API escucha en `http://localhost:5213` y MVC en `http://localhost:5141`.
+
+Si el perfil no aparece, habilita **Tools > Options > Environment > Preview Features > Enable Multi-Project Launch Profiles** y vuelve a abrir la solución. También puedes abrir **Configure Startup Projects...**, elegir **Multiple startup projects** y establecer la acción **Start** para ambos proyectos, con `LibrosApi` primero; selecciona el perfil `http` para cada proyecto. Esta selección en el diálogo es local a Visual Studio.
+
+En MVC, la URL de la API se configura en `appsettings.json` como `LibrosApi:BaseUrl`. El perfil HTTP compartido usa el puerto `5213` para la API y `5141` para MVC.
 
 ## Ejecutar desde la terminal
 

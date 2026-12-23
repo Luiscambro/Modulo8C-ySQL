@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "Biblioteca + LibrosApi (HTTP)",
+    "Projects": [
+      {
+        "Path": "LibrosApi\\LibrosApi.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "Biblioteca.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]
